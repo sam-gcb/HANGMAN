@@ -2,47 +2,83 @@ class HumanPlayer
   #clash of no matching and already guessed, already choosen repeated chosen ones when guessed twice
   ## same elemnts, win conditon, already guessed
   #stp unliminited loop, if same guess ?
-  #
   #already guessed in display problem
-  
-  def initialize(comp_word)
-    @comp_word = comp_word
-  end
 
-  def guesser
-    @key = shipped_key
+  def key_for_new_game(comp_word)
+    @comp_word = comp_word
+    shipped_key
+  end
+  
+#join string
+  def guesser(incorrect_count, chosen, key)
+    @incorrect_count = incorrect_count
+    @key = key
     @key_array = @key.chars
-    p @key# to be removed
-    @incorrect_count = 0
-    @chosen = Array.new
+    #p @key to be removed
+    @chosen = chosen
     until @incorrect_count ==8 || win?(@key_array)
+
+      turn_left = 8 - @incorrect_count
+
       display_split
+      puts "\n\nPress any number except 0 to continue currect game\nPress 0 to SAVE GAME"
+      print "ENTER NUMBER: "
+
+      input_option
+      if to_save? && turn_left < 8
+        save
+        puts "\nGAME SAVED"
+        break
+      elsif turn_left == 8
+        puts "Cannot save a empty game, Starting new Game" 
+      end
+      
+      puts "\nTurns Left: #{turn_left}"
       display_chosen
       puts "\n\nYOUR GUESS: "
+
       input_character
       incorrect_guess?#incorrect_guess? shouold be first then chosen_arr should be modfied as we need not modfied chosen array to check
       #for incorrecg guess
-      modify_chosen_arr
+      check_chosen_arr
       display_guessed_right
     end
 
     display_split
     if @incorrect_count == 8
       puts "\nYOU LOST, TRY AGAIN"
-    else
-      puts "\nYOU WON!!"
+      puts "Correct word- #{@key}\n"
+    end
+    if win?(@key_array)
+      puts "\nYOU WON!!\n"
     end
   end
 
+  def save
+    [@incorrect_count ,@chosen ,@key_array.join]
+  end
+
+  def to_save?
+    @option == 0
+  end
+
+  def save_option
+    @option
+  end
+
+  def input_option
+    @option = gets.strip.chomp.to_i
+  end
+
   def input_character
-    @input_char = gets.chomp.strip
+    @input_char = gets.chomp.strip.downcase
   end
 
   def already_guessed?
     @chosen.any?(@input_char)  
   end
 
-  def modify_chosen_arr
+  def check_chosen_arr
     if already_guessed?
       display_already_guessed
     else
@@ -51,7 +87,7 @@ class HumanPlayer
   end
 
   def display_already_guessed
-      puts "Already Guessed"
+      puts "Already Guessed, Guess Another Character"
   end
 
   def display_chosen
