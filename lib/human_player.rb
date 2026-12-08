@@ -24,12 +24,12 @@ class HumanPlayer
       puts "\n\nPress any number except 0 to continue currect game\nPress 0 to SAVE GAME"
       print "ENTER NUMBER: "
 
-      input_option
-      if to_save? && turn_left < 8
+      input_save_option
+      if to_save?
         save
         puts "\nGAME SAVED"
         break
-      elsif turn_left == 8
+      elsif @chosen.length == 0 
         puts "Cannot save a empty game, Starting new Game" 
       end
       
@@ -59,14 +59,10 @@ class HumanPlayer
   end
 
   def to_save?
-    @option == 0
+    @option == 0 && @chosen.length != 0
   end
 
-  def save_option
-    @option
-  end
-
-  def input_option
+  def input_save_option
     @option = gets.strip.chomp.to_i
   end
 
