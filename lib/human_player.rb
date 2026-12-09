@@ -29,8 +29,10 @@ class HumanPlayer
         save
         puts "\nGAME SAVED"
         break
-      elsif @chosen.length == 0 
+      elsif @chosen.length == 0 && @option == 0
         puts "Cannot save a empty game, Starting new Game" 
+      else
+        puts "\nStarting new game"
       end
       
       puts "\nTurns Left: #{turn_left}"
@@ -63,11 +65,11 @@ class HumanPlayer
   end
 
   def input_save_option
-    @option = gets.strip.chomp.to_i
+    @option = gets.strip.to_i
   end
 
   def input_character
-    @input_char = gets.chomp.strip.downcase
+    @input_char = gets.strip.downcase
   end
 
   def already_guessed?
