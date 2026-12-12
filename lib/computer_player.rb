@@ -1,4 +1,5 @@
-require_relative 'file_reader'
+require_relative 'file_operator.rb'
+
 class ComputerPlayer
 
   def initialize(reader)#aggregation, instead of making a object intializing, we dont need to make this class dependent upon 
@@ -22,14 +23,11 @@ class ComputerPlayer
     end
   end
 
-  def display
-    p private_key
-  end
-
   private
   def private_key
     @key = @data
     @data = nil
     return @key
   end
+  
 end

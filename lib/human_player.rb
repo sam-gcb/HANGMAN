@@ -16,7 +16,7 @@ class HumanPlayer
     @key_array = @key.chars
     #p @key to be removed
     @chosen = chosen
-    until @incorrect_count ==8 || win?(@key_array)
+    until @incorrect_count ==8 || win?
 
       turn_left = 8 - @incorrect_count
 
@@ -46,12 +46,13 @@ class HumanPlayer
       display_guessed_right
     end
 
-    display_split
+    display_split#function call
+
     if @incorrect_count == 8
       puts "\nYOU LOST, TRY AGAIN"
-      puts "Correct word- #{@key}\n"
+      puts "Correct word- #{@key.downcase}\n"
     end
-    if win?(@key_array)
+    if win?
       puts "\nYOU WON!!\n"
     end
   end
@@ -73,7 +74,7 @@ class HumanPlayer
   end
 
   def already_guessed?
-    @chosen.any?(@input_char)  
+    @chosen.include?(@input_char)  
   end
 
   def check_chosen_arr
@@ -96,7 +97,7 @@ class HumanPlayer
       print "]"
   end
 
-  def win?(key_array)
+  def win?
    #  p "win one - #{@key_array}"
     @key_array.all?{|key| key >= 'A' && key <='Z'}
   end
