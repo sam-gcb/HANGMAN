@@ -65,12 +65,28 @@ class HumanPlayer
     @option == 0 && @chosen.length != 0
   end
 
-  def input_save_option
-    @option = gets.strip.to_i
+  def input_save_option  
+    begin
+      @option = Kernel.gets.match(/\d+/)[0]
+    rescue
+      puts "Please, Enter again: \n"
+      retry
+    else 
+      @option = @option.strip.to_i
+    end
   end
 
   def input_character
-    @input_char = gets.strip.downcase
+  loop do 
+    @input_char = Kernel.gets.strip
+
+    if @input_char.match(/[a-zA-Z]/) && @input_char.length == 1
+      @input_char = @input_char.downcase
+      break
+    else
+      puts "Enter again: "
+    end
+  end
   end
 
   def already_guessed?

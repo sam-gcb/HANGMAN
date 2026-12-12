@@ -8,14 +8,25 @@ def display
   puts "Enter choice:"
 end
 
+def input_option
+  begin 
+    option = Kernel.gets.match(/\d+/)[0]
+  rescue
+    puts "\nPlease, Enter again: \n"
+    retry
+  else
+    option = option.strip.to_i
+    return option
+  end
+end
+
 def save_access?(saved_array)
   saved_array.any?{ |elem| elem.is_a?(String)}
 end
 
 saved_array = (1..3).to_a
 display
-menu_option = gets.strip.to_i
-
+menu_option = input_option
 
 reader = FileOperator.new('../data/word-data-file.txt', '../data/json-strings.txt')
 saved_array = reader.extract_from_file(saved_array)
@@ -49,7 +60,7 @@ until menu_option == 3
     display_var = 1
     saved_game.menu(display_var)
     print "Enter number for saved game you want to play: "
-    choice = gets.strip.to_i
+    choice = input_option
     check = saved_game.message(choice)
 
       if choice == 4
@@ -72,7 +83,7 @@ until menu_option == 3
     end
   end
   display
-  menu_option = gets.strip.to_i
+  menu_option = input_option
 end
 
 
